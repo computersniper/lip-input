@@ -1,6 +1,6 @@
 # Lip Input · 无声输入
 
-**用电脑摄像头，安静地和 AI 对话。**  
+**用电脑摄像头，安静地和 AI 对话。**
 Silent Mandarin input for AI assistants, using a webcam and explicit confirmation.
 
 在图书馆读论文时，你想问 AI「这个公式怎么推的？」。你无声地说出问题，屏幕列出几句可能的表达。看向正确的一句，点头放进草稿。都不对就取消，重新说一次。
