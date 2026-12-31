@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 48" width="100%" role="img" aria-label="Decorative Lip Wave Divider">
+  <defs>
+    <linearGradient id="divLineLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E63" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#FF2E63" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF7597" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="divLineRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7597" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#60A5FA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="miniLip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366"/>
+      <stop offset="100%" stop-color="#9E0B30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Silent Flatline + Whisper Pulse -->
+  <path d="M 40,24 L 352,24 C 366,24 370,15 378,15 C 386,15 390,31 398,31 C 405,31 410,24 420,24"
+        fill="none" stroke="url(#divLineLeft)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Center Minimalist Sexy Lip Mark -->
+  <g transform="translate(460, 24)">
+    <!-- Upper Cupid's Bow -->
+    <path d="M -24,1 C -19,-1 -14,-8 -7,-10 C -4,-11 -2,-8 0,-8 C 2,-8 4,-11 7,-10 C 14,-8 19,-1 24,1 C 16,1 9,-2 0,0 C -9,-2 -16,1 -24,1 Z"
+          fill="url(#miniLip)"/>
+    <!-- Plump Lower Lip -->
+    <path d="M -23,2 C -14,4 14,4 23,2 C 18,9 10,13 0,13 C -10,13 -18,9 -23,2 Z"
+          fill="url(#miniLip)" opacity="0.92"/>
+    <ellipse cx="-5" cy="7" rx="4.5" ry="1.1" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Right Neural Input Stream + Cursor Dot -->
+  <path d="M 500,24 C 510,24 515,17 522,17 C 530,17 534,33 542,33 C 550,33 554,24 568,24 L 880,24"
+        fill="none" stroke="url(#divLineRight)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="426" cy="24" r="2.2" fill="#FF4773"/>
+  <circle cx="494" cy="24" r="2.2" fill="#60A5FA"/>
+</svg>

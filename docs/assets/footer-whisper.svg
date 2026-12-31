@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 116" width="100%" role="img" aria-label="Speak in Silence Footer">
+  <defs>
+    <linearGradient id="footBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0811"/>
+      <stop offset="50%" stop-color="#170C1A"/>
+      <stop offset="100%" stop-color="#0B0E17"/>
+    </linearGradient>
+    <linearGradient id="footLip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366"/>
+      <stop offset="100%" stop-color="#8C0A29"/>
+    </linearGradient>
+    <linearGradient id="footWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E63" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#FF2E63" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#60A5FA" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .f-cn { font: 600 14px system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #F1F5F9; letter-spacing: 2px; }
+    .f-en { font: 600 10.5px 'SF Mono', 'Cascadia Code', Consolas, monospace; fill: #FDA4AF; letter-spacing: 3px; }
+  </style>
+
+  <rect width="960" height="116" rx="18" fill="url(#footBg)"/>
+  <rect x="1" y="1" width="958" height="114" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <path d="M 110,44 L 418,44 M 542,44 L 850,44" stroke="url(#footWave)" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Center Lip Seal + Shh Vertical Bar -->
+  <g transform="translate(480, 44)">
+    <path d="M -26,1 C -21,-1 -15,-9 -8,-11 C -4,-12 -2,-9 0,-9 C 2,-9 4,-12 8,-11 C 15,-9 21,-1 26,1 C 17,1 9,-2 0,0 C -9,-2 -17,1 -26,1 Z"
+          fill="url(#footLip)"/>
+    <path d="M -25,2 C -15,5 15,5 25,2 C 19,10 11,15 0,15 C -11,15 -19,10 -25,2 Z"
+          fill="url(#footLip)" opacity="0.9"/>
+    <!-- Subtle Golden Shh Line Across Lips -->
+    <rect x="-1.6" y="-16" width="3.2" height="36" rx="1.6" fill="#FFE4E9" fill-opacity="0.88"/>
+  </g>
+
+  <text x="480" y="82" text-anchor="middle" class="f-cn">唇动成文 · 静默入心</text>
+  <text x="480" y="100" text-anchor="middle" class="f-en">LIP INPUT · SPEAK IN SILENCE</text>
+</svg>

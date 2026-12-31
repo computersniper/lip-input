@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="100%" role="img" aria-label="Lip Recognition and Context Reranking Pipeline">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0912"/>
+      <stop offset="50%" stop-color="#130E1D"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </linearGradient>
+
+    <linearGradient id="stepBorder1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF3366" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <linearGradient id="stepBorder2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.20"/>
+    </linearGradient>
+
+    <linearGradient id="stepBorder3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.20"/>
+    </linearGradient>
+
+    <linearGradient id="lipMiniUpper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F42559"/>
+      <stop offset="100%" stop-color="#7A0724"/>
+    </linearGradient>
+
+    <radialGradient id="lipMiniLower" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF668C"/>
+      <stop offset="55%" stop-color="#C8103E"/>
+      <stop offset="100%" stop-color="#4A0315"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .step-num { font: 700 11px 'SF Mono', 'Cascadia Code', Consolas, monospace; letter-spacing: 1.8px; }
+    .step-title { font: 700 17px system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #F8FAFC; }
+    .step-desc { font: 400 12.5px system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #94A3B8; }
+    .chip { font: 600 11.5px 'SF Mono', 'Cascadia Code', Consolas, system-ui, sans-serif; }
+    .flow-dash { stroke-dasharray: 5 5; animation: march 1.4s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -20; } }
+  </style>
+
+  <!-- Container -->
+  <rect width="960" height="300" rx="22" fill="url(#pipeBg)"/>
+  <rect x="1" y="1" width="958" height="298" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.2"/>
+
+  <!-- ==================== STAGE 1: LIP ROI CAPTURE ==================== -->
+  <g transform="translate(28, 28)">
+    <rect width="276" height="244" rx="18" fill="#FFFFFF" fill-opacity="0.03" stroke="url(#stepBorder1)" stroke-width="1.3"/>
+    <text x="22" y="32" class="step-num" fill="#FB7185">STEP 01 · VISION ROI</text>
+    <text x="22" y="58" class="step-title">唇形捕捉与关键点序列</text>
+
+    <!-- 88x88 ROI Frame Box -->
+    <rect x="22" y="76" width="232" height="106" rx="12" fill="#08060D" stroke="#FF3366" stroke-opacity="0.30"/>
+    <!-- Corner Ticks -->
+    <path d="M 32,94 L 32,86 L 40,86 M 236,86 L 244,86 L 244,94 M 32,164 L 32,172 L 40,172 M 236,172 L 244,172 L 244,164"
+          fill="none" stroke="#FF7597" stroke-width="1.4"/>
+
+    <!-- Mini Glossy Tracked Lips -->
+    <g transform="translate(138, 128)">
+      <path d="M -56,2 C -46,1 -37,-9 -26,-16 C -18,-21 -12,-24 -8,-22 C -4,-20 -2,-17 0,-17 C 2,-17 4,-20 8,-22 C 12,-24 18,-21 26,-16 C 37,-9 46,1 56,2 C 42,2 28,-2 16,-2 C 7,-2 4,2 0,2 C -4,2 -7,-2 -16,-2 C -28,-2 -42,2 -56,2 Z"
+            fill="url(#lipMiniUpper)"/>
+      <path d="M -54,3 C -36,6 36,6 54,3 C 46,15 32,29 14,33 C 5,35 -5,35 -14,33 C -32,29 -46,15 -54,3 Z"
+            fill="url(#lipMiniLower)"/>
+      <ellipse cx="-14" cy="15" rx="9" ry="2.2" fill="#FFFFFF" fill-opacity="0.5"/>
+      <!-- Tracking Nodes -->
+      <g fill="#FFF1F2" stroke="#FF2E63" stroke-width="1">
+        <circle cx="-55" cy="2" r="2.2"/>
+        <circle cx="-26" cy="-16" r="2.2"/>
+        <circle cx="-8" cy="-22" r="2.2"/>
+        <circle cx="8" cy="-22" r="2.2"/>
+        <circle cx="26" cy="-16" r="2.2"/>
+        <circle cx="55" cy="2" r="2.2"/>
+        <circle cx="0" cy="34" r="2.2"/>
+      </g>
+    </g>
+
+    <text x="22" y="206" class="step-desc">单调时钟毫秒帧 · 88×88 嘴部对齐</text>
+    <text x="22" y="226" class="step-desc">纯灰度像素流，彻底剥离音频轨道</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <g transform="translate(308, 148)">
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#FB7185" stroke-width="1.8" class="flow-dash"/>
+    <polygon points="28,-5 36,0 28,5" fill="#FB7185"/>
+  </g>
+
+  <!-- ==================== STAGE 2: HOMOPHENE CONTEXT RERANK ==================== -->
+  <g transform="translate(346, 28)">
+    <rect width="276" height="244" rx="18" fill="#FFFFFF" fill-opacity="0.03" stroke="url(#stepBorder2)" stroke-width="1.3"/>
+    <text x="22" y="32" class="step-num" fill="#F472B6">STEP 02 · CONTEXT RANKER</text>
+    <text x="22" y="58" class="step-title">同口型消歧与上下文重排</text>
+
+    <!-- Context Pill -->
+    <rect x="22" y="74" width="232" height="30" rx="8" fill="#818CF8" fill-opacity="0.14" stroke="#818CF8" stroke-opacity="0.4"/>
+    <text x="34" y="93" class="chip" fill="#C7D2FE">选中论文: L(θ) = ∑ ∇f(x) · 公式(4)</text>
+
+    <!-- Before vs After Ranking Comparison -->
+    <g transform="translate(22, 114)">
+      <!-- Homophene Demoted -->
+      <rect x="0" y="0" width="232" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.04"/>
+      <text x="12" y="21" class="chip" fill="#64748B">视觉原序: 「公司」 0.46 ↓</text>
+
+      <!-- Context Promoted -->
+      <rect x="0" y="38" width="232" height="36" rx="8" fill="#FF2E63" fill-opacity="0.18" stroke="#FF4773" stroke-opacity="0.65"/>
+      <text x="12" y="61" class="chip" fill="#FFE4E6">重排置顶: 「公式」 Top-1 ↑</text>
+    </g>
+
+    <text x="22" y="206" class="step-desc">仅重排视觉候选 ID，严禁凭空编造新词</text>
+    <text x="22" y="226" class="step-desc">超时或异常自动回退原始视觉顺序</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <g transform="translate(626, 148)">
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#818CF8" stroke-width="1.8" class="flow-dash"/>
+    <polygon points="28,-5 36,0 28,5" fill="#60A5FA"/>
+  </g>
+
+  <!-- ==================== STAGE 3: EXPLICIT CONFIRM -> INPUT ==================== -->
+  <g transform="translate(664, 28)">
+    <rect width="268" height="244" rx="18" fill="#FFFFFF" fill-opacity="0.03" stroke="url(#stepBorder3)" stroke-width="1.3"/>
+    <text x="22" y="32" class="step-num" fill="#38BDF8">STEP 03 · EXPLICIT INPUT</text>
+    <text x="22" y="58" class="step-title">显式确认写入草稿</text>
+
+    <!-- Gaze + Nod Badges -->
+    <g transform="translate(22, 76)">
+      <rect x="0" y="0" width="106" height="34" rx="9" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.38"/>
+      <text x="16" y="22" class="chip" fill="#BAE6FD">👁 视线高亮</text>
+
+      <rect x="118" y="0" width="106" height="34" rx="9" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.38"/>
+      <text x="134" y="22" class="chip" fill="#A7F3D0">✓ 点头确认</text>
+    </g>
+
+    <!-- Draft Buffer Box -->
+    <g transform="translate(22, 122)">
+      <rect x="0" y="0" width="224" height="58" rx="10" fill="#060911" stroke="#34D399" stroke-opacity="0.45"/>
+      <text x="14" y="22" class="step-num" style="font-size:9.5px; fill:#6EE7B7;">EDITABLE DRAFT BUFFER</text>
+      <text x="14" y="44" class="chip" style="font-size:13.5px; fill:#FFFFFF;">这个公式怎么推的？▍</text>
+    </g>
+
+    <text x="22" y="206" class="step-desc">冻结最多 3 条候选，注视绝不自动发送</text>
+    <text x="22" y="226" class="step-desc">失焦或取消立即清空本轮临时帧</text>
+  </g>
+</svg>
